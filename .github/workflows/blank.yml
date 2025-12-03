@@ -1,0 +1,470 @@
+
+# TaskMate - Complete GitHub Repo
+
+This document contains the full file contents for a **ready-to-publish GitHub repository** for the TaskMate landing page (frontend) + simple serverless endpoint for lead capture (Netlify example).
+
+Below you'll find the repo tree and the exact file contents. Copy each file into the same path in a new Git repository, push to GitHub, and deploy to Vercel or Netlify.
+
+---
+
+## Repo tree
+
+```
+taskmate-website/
+├─ public/
+│  ├─ assets/
+│  │  ├─ taskmate-logo-horizontal.png   <-- place generated PNG here
+│  │  ├─ taskmate-logo-square.png       <-- place generated PNG here
+│  ├─ index.html
+├─ functions/          <-- Netlify serverless functions (optional)
+│  └─ receiveLead.js
+├─ src/
+│  ├─ main.jsx
+│  ├─ App.jsx
+│  ├─ index.css
+│  ├─ components/
+│  │  └─ TaskMateLanding.jsx
+├─ .gitignore
+├─ package.json
+├─ postcss.config.cjs
+├─ tailwind.config.cjs
+├─ vite.config.js
+├─ README.md
+```
+
+---
+
+## 1) package.json
+
+```json
+{
+  "name": "taskmate-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.0.0",
+    "vite": "^5.0.0"
+  }
+}
+```
+
+---
+
+## 2) vite.config.js
+
+```js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+```
+
+---
+
+## 3) tailwind.config.cjs
+
+```js
+module.exports = {
+  content: ["./index.html", "./src/**/*.{js,jsx}"] ,
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+```
+
+---
+
+## 4) postcss.config.cjs
+
+```js
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+```
+
+---
+
+## 5) .gitignore
+
+```
+node_modules
+dist
+.env
+```
+
+---
+
+## 6) public/index.html
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskMate — AI-assistent for lokale bedrifter</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+---
+
+## 7) src/main.jsx
+
+```jsx
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import './index.css'
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+```
+
+---
+
+## 8) src/App.jsx
+
+```jsx
+import React from 'react'
+import TaskMateLanding from './components/TaskMateLanding'
+
+export default function App(){
+  return <TaskMateLanding />
+}
+```
+
+---
+
+## 9) src/index.css
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Arial'; }
+```
+
+---
+
+## 10) src/components/TaskMateLanding.jsx
+
+Paste the full component from the canvas file named `TaskMateLanding.jsx`. (If you prefer, copy the component below.)
+
+```jsx
+/* TaskMateLanding.jsx - copy from canvas */
+import React from "react";
+
+export default function TaskMateLanding() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white to-slate-50 text-slate-900">
+      <header className="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <img src="/assets/taskmate-logo-horizontal.png" alt="TaskMate" className="w-36 h-auto" />
+          <div className="hidden sm:block">
+            <p className="text-sm text-slate-500">AI-assistenter for lokale bedrifter • Automatisert kundehåndtering & booking</p>
+          </div>
+        </div>
+        <nav className="hidden md:flex gap-6 text-sm text-slate-600">
+          <a href="#features" className="hover:underline">Funksjoner</a>
+          <a href="#pricing" className="hover:underline">Priser</a>
+          <a href="#demo" className="hover:underline">Gratis demo</a>
+        </nav>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6">
+        <section className="grid md:grid-cols-2 gap-10 items-center py-12">
+          <div>
+            <h2 className="text-4xl font-extrabold leading-tight">TaskMate — din digitale assistent som tar seg av kundene</h2>
+            <p className="mt-4 text-slate-600">Automatiser meldinger, svar på spørsmål og ta imot booking 24/7. Vi setter opp alt—ingen koding nødvendig. Perfekt for frisører, klinikker, bilpleie, restauranter og mer.</p>
+
+            <ul className="mt-6 space-y-3">
+              <li className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded bg-slate-100 flex items-center justify-center">✅</div>
+                <div>
+                  <div className="font-semibold">Automatiske svar & booking</div>
+                  <div className="text-sm text-slate-500">Instagram, Facebook, nettside</div>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded bg-slate-100 flex items-center justify-center">🔧</div>
+                <div>
+                  <div className="font-semibold">Skreddersydd for din bedrift</div>
+                  <div className="text-sm text-slate-500">Priser, tjenester og åpningstider i knowledge base</div>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded bg-slate-100 flex items-center justify-center">💸</div>
+                <div>
+                  <div className="font-semibold">Enkelt abonnementsbasert</div>
+                  <div className="text-sm text-slate-500">Oppstart + månedlig vedlikehold</div>
+                </div>
+              </li>
+            </ul>
+
+            <div className="mt-8 flex gap-4">
+              <a href="#demo" className="inline-block bg-blue-600 text-white px-5 py-3 rounded-lg font-medium shadow">Få gratis demo</a>
+              <a href="#pricing" className="inline-block border border-slate-200 px-5 py-3 rounded-lg text-sm text-slate-700">Se priser</a>
+            </div>
+
+            <div className="mt-6 text-xs text-slate-400">Tip: denne siden samler leads og viser en skjermopptak-demo av ManyChat-flowen.</div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow p-6">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded bg-gradient-to-br from-blue-400 to-teal-400 flex items-center justify-center text-white font-semibold">✓</div>
+              <div>
+                <h3 className="text-lg font-semibold">Bestill gratis demo</h3>
+                <p className="text-sm text-slate-500 mt-1">Fyll skjemaet så lager vi en ferdig ManyChat-demo for din bedrift.</p>
+              </div>
+            </div>
+
+            <form id="demoForm" className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); submitDemoForm(); }}>
+              <div>
+                <label className="text-xs text-slate-600">Bedriftsnavn</label>
+                <input name="company" required className="w-full mt-1 px-3 py-2 rounded border border-slate-200" placeholder="F.eks. Ola Frisør" />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs text-slate-600">Kontaktperson</label>
+                  <input name="contact" required className="w-full mt-1 px-3 py-2 rounded border border-slate-200" placeholder="Navn" />
+                </div>
+                <div>
+                  <label className="text-xs text-slate-600">Telefon eller e-post</label>
+                  <input name="contactInfo" required className="w-full mt-1 px-3 py-2 rounded border border-slate-200" placeholder="Tlf eller e-post" />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs text-slate-600">Kort om tjenester (valgfritt)</label>
+                <input name="services" className="w-full mt-1 px-3 py-2 rounded border border-slate-200" placeholder="F.eks. herreklipp, farge, styling" />
+              </div>
+
+              <div className="flex items-center gap-3 mt-2">
+                <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium">Be om demo</button>
+                <button type="button" onClick={() => { copyDMToClipboard(); }} className="text-sm px-3 py-2 border rounded">Kopier DM-melding</button>
+              </div>
+
+              <div id="formMessage" className="text-sm text-slate-500"></div>
+            </form>
+
+            <div className="mt-4 text-xs text-slate-400">Vi sender deg en skjermopptak-demo av assistenten innen 24 timer.</div>
+          </div>
+        </section>
+
+        <section id="features" className="py-8">
+          <h3 className="text-2xl font-bold">Funksjoner</h3>
+          <div className="mt-4 grid md:grid-cols-3 gap-4">
+            <div className="bg-white p-5 rounded-lg shadow-sm">
+              <h4 className="font-semibold">AI Knowledge Base</h4>
+              <p className="text-sm text-slate-500 mt-1">Legg inn priser, tjenester og åpningstider slik at assistenten svarer riktig.</p>
+            </div>
+            <div className="bg-white p-5 rounded-lg shadow-sm">
+              <h4 className="font-semibold">Booking & kalender</h4>
+              <p className="text-sm text-slate-500 mt-1">Lenke til deres booking-løsning eller manuell bekreftelse via epost/tlf.</p>
+            </div>
+            <div className="bg-white p-5 rounded-lg shadow-sm">
+              <h4 className="font-semibold">Lead-fangst</h4>
+              <p className="text-sm text-slate-500 mt-1">Samle navn og kontaktinfo, send direkte til eier via epost eller DM.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing" className="py-8">
+          <h3 className="text-2xl font-bold">Priser</h3>
+          <div className="mt-4 grid md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-lg p-6 shadow">
+              <div className="text-sm font-semibold">Start</div>
+              <div className="mt-3 text-3xl font-bold">499 kr</div>
+              <div className="text-xs text-slate-500 mt-1">Engang oppsett</div>
+              <ul className="mt-4 text-sm text-slate-600 space-y-2">
+                <li>Basic ManyChat-flow</li>
+                <li>Knowledge base</li>
+                <li>Demo-video</li>
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-lg p-6 shadow border-2 border-blue-50">
+              <div className="text-sm font-semibold">Månedlig</div>
+              <div className="mt-3 text-3xl font-bold">299 kr</div>
+              <div className="text-xs text-slate-500 mt-1">Månedlig vedlikehold</div>
+              <ul className="mt-4 text-sm text-slate-600 space-y-2">
+                <li>Oppdateringer</li>
+                <li>Support</li>
+                <li>2 endringer/mnd</li>
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-lg p-6 shadow">
+              <div className="text-sm font-semibold">Premium</div>
+              <div className="mt-3 text-3xl font-bold">499 kr</div>
+              <div className="text-xs text-slate-500 mt-1">Flere plattformer</div>
+              <ul className="mt-4 text-sm text-slate-600 space-y-2">
+                <li>Instagram + nettside</li>
+                <li>Integrasjon mot kalender</li>
+                <li>Prioritert support</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="how" className="py-8">
+          <h3 className="text-2xl font-bold">Hvordan det fungerer</h3>
+          <ol className="mt-4 list-decimal list-inside text-sm space-y-2 text-slate-600">
+            <li>Du godtar gratis demo → vi samler info (tjenester, priser, åpningstider).</li>
+            <li>Vi bygger ManyChat-flow og kunnskapsbase (20–40 min).</li>
+            <li>Vi leverer en skjermopptak-demo. Du godtar, vi aktiverer.</li>
+            <li>Månedlig vedlikehold og support.</li>
+          </ol>
+        </section>
+
+        <section id="demo" className="py-8">
+          <h3 className="text-2xl font-bold">Trenger du hjelp med installasjon?</h3>
+          <p className="text-slate-600 mt-2">Vi kan hjelpe deg med å sette opp ManyChat, koble til Instagram og gjøre en demo du kan vise eieren. Bruk skjemaet eller send en DM med malen under.</p>
+
+          <div className="mt-6 bg-white rounded p-4 shadow">
+            <h4 className="font-semibold">DM-melding (kopier)</h4>
+            <pre className="mt-2 text-sm text-slate-700 bg-slate-50 p-3 rounded">Hei!
+Jeg hjelper små bedrifter med AI-assistenter som svarer på meldinger og tar booking.
+Vil du ha en gratis demo?</pre>
+          </div>
+        </section>
+
+        <footer className="py-12 text-sm text-slate-500">
+          <div className="max-w-3xl">© {new Date().getFullYear()} TaskMate — Automatiser kundesamtaler for lokale bedrifter.</div>
+        </footer>
+      </main>
+
+      <script dangerouslySetInnerHTML={{ __html: `
+        function submitDemoForm(){
+          const form = document.getElementById('demoForm');
+          const data = new FormData(form);
+          const json = {};
+          data.forEach((v,k)=> json[k]=v);
+          // Default behaviour: store locally and show message
+          // Replace this with a serverless endpoint (Netlify/Vercel) or Zapier webhook
+          localStorage.setItem('demoLead_'+Date.now(), JSON.stringify(json));
+          const msg = document.getElementById('formMessage');
+          msg.innerText = 'Takk! Demo-forespørselen er sendt. Du får demo innen 24 timer.';
+          form.reset();
+        }
+
+        function copyDMToClipboard(){
+          const dm = `Hei!
+Jeg hjelper små bedrifter med AI-assistenter som svarer på meldinger og tar booking.
+Vil du ha en gratis demo?`;
+          navigator.clipboard.writeText(dm).then(()=>{
+            alert('DM-kopiert!');
+          });
+        }
+      ` }} />
+    </div>
+  );
+}
+```
+
+---
+
+## 11) functions/receiveLead.js (Netlify example)
+
+```js
+exports.handler = async function(event, context) {
+  try {
+    const body = JSON.parse(event.body || '{}');
+    // body: { company, contact, contactInfo, services }
+
+    // Example: send to your email using an email provider here (SendGrid, Mailgun) or
+    // append to Google Sheets via API. For demo, we just log.
+    console.log('New demo lead', body);
+
+    return {
+      statusCode: 200,
+      body: JSON.stringify({ ok: true })
+    }
+  } catch (err) {
+    return { statusCode: 500, body: JSON.stringify({ error: err.message }) }
+  }
+}
+```
+
+---
+
+## 12) README.md (short & actionable)
+
+```md
+# TaskMate — Landing page + Netlify function
+
+Dette repoet inneholder en ferdig React/Tailwind landingside for TaskMate og en enkel Netlify serverless-funksjon for å motta demo-forespørsler.
+
+## Komme i gang (lokalt)
+
+1. Installer avhengigheter:
+
+```bash
+npm install
+```
+
+2. Start dev-server:
+
+```bash
+npm run dev
+```
+
+3. Bygg for produksjon:
+
+```bash
+npm run build
+```
+
+## Deploy til Netlify
+
+1. Push repo til GitHub.
+2. Koble repoet til Netlify.
+3. Legg til en Netlify-funksjon (mappen `functions/` blir automatisk brukt hvis du bruker Netlify).
+4. Sett environment-variabler for epost/SendGrid hvis du vil sende epost fra funksjonen.
+
+## Assets
+
+Legg logo-filene i `public/assets/`:
+- taskmate-logo-horizontal.png
+- taskmate-logo-square.png
+
+## Neste steg (valgfritt)
+- Implementer epost-sending i `functions/receiveLead.js` (SendGrid/Mailgun)
+- Lag en skjermopptak-demo av ManyChat-flow og lenk fra `demo`-seksjonen
+
+```
+
+---
+
+
+---
+
+
