@@ -1,0 +1,20 @@
+taskmate-website/
+├─ public/
+│  ├─ index.html
+│  ├─ assets/
+│  │  ├─ taskmate-logo-horizontal.png
+│  │  ├─ taskmate-logo-square.png
+├─ src/
+│  ├─ main.jsx
+│  ├─ App.jsx
+│  ├─ index.css
+│  ├─ components/
+│  │  └─ TaskMateLanding.jsx
+├─ functions/
+│  └─ receiveLead.js
+├─ package.json
+├─ vite.config.js
+├─ tailwind.config.cjs
+├─ postcss.config.cjs
+├─ .gitignore
+├─ README.md
